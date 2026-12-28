@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curso de Teclado</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#eef7f2;color:#12352a;margin:0;padding:16px}
+.panel{max-width:760px;margin:0 auto}
+label{display:block;font-weight:600;margin:12px 0 4px}
+select,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #c3ddd0;background:#fff;color:inherit;width:100%;box-sizing:border-box}
+button{background:#17755b;color:#fff;border-color:#17755b;font-weight:700;margin-top:12px;cursor:pointer}
+button.sec{background:#fff;color:#17755b}
+button.tema{background:#fff;color:inherit;border-color:#c3ddd0;font-weight:400;text-align:left;display:block}
+button.tema b{display:block;color:#17755b}button.tema span{font-size:14px;color:#4a665b}
+button.juego{background:#1b2350;border-color:#1b2350;padding:16px;font-size:18px}
+button.juego span{display:block;font-weight:400;font-size:15px}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #12352a;outline-offset:2px}
+a{color:#17755b}a[href="/"]{display:inline-block;padding:12px 0}
+h1{margin:4px 0}h2{margin:24px 0 0}
+.card{background:#fff;border:2px solid #c3ddd0;border-radius:14px;padding:16px;margin-top:12px}
+.card h2{margin:0}.card p,.card li{line-height:1.55}
+.aviso{border-color:#c2571a;background:#fff4ea}.ok{border-color:#2e9e5b;background:#eafaf0}
+.tip{color:#4a665b;font-size:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos button[aria-pressed=false]{background:#fff;color:#17755b}
+.fila-b{display:flex;flex-wrap:wrap;gap:8px}.fila-b button{width:auto;margin-top:8px}
+.nota{font-size:26px;font-weight:700;margin:0}
+.nuevas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.nuevas b{min-width:22px;text-align:center;padding:6px 8px;border-radius:8px;border:1px solid #0002;color:#222}
+details{border:2px solid #c3ddd0;border-radius:10px;margin-top:12px;padding:0 12px;background:#fff}
+summary{padding:12px 0;cursor:pointer;font-weight:600}
+.postura{display:block;width:100%;max-width:380px;margin:0 auto}
+.zona{position:relative}
+.campo{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;opacity:0;font-size:16px;cursor:pointer;border:0}
+.texto{font:600 26px/1.7 ui-monospace,Consolas,monospace;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#7b9087}
+.texto .hecho{color:#17755b}.texto .falla{color:#c0392b;text-decoration:underline}
+.texto .ahora{background:#ffd76a;color:#12352a;border-radius:5px;box-shadow:0 0 0 2px #c98a00}
+.zona.fuera .texto{opacity:.35}
+.tapa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0a1030b8;color:#fff;border-radius:14px;padding:12px;font-weight:700;font-size:20px;pointer-events:none}
+.zona:not(.fuera) .tapa{display:none}
+.ayuda{min-height:3em;margin:10px 0 0;font-weight:600;line-height:1.5}
+.barra{height:8px;border-radius:8px;background:#d7e8df;margin-top:10px;overflow:hidden}.barra i{display:block;height:100%;background:#17755b;width:0}
+.teclado{background:#d5e2db;border-radius:12px;padding:6px;margin-top:10px;user-select:none}
+.fila{display:flex;gap:4px}.fila+.fila{margin-top:4px}
+.tecla{position:relative;height:40px;border-radius:6px;border:1px solid #0003;box-sizing:border-box;min-width:0;overflow:hidden;color:#222;font-size:15px;display:flex;align-items:center;justify-content:center}
+.fija{background:#f3f6f4;font-size:11px;color:#50625a;text-align:center;line-height:1.1}
+.arriba,.alt{position:absolute;font-size:12px;top:1px;left:5px}.alt{left:auto;right:4px;top:auto;bottom:0;color:#23407a;font-weight:700}
+.arriba~.alt{top:auto}.tecla:has(.arriba) .base{padding-top:10px}
+.base.muerta,.arriba.muerta,.alt.muerta{color:#b00020;font-weight:700}
+.raya::after{content:"";position:absolute;bottom:3px;width:12px;height:3px;border-radius:3px;background:#0007}
+.tecla.sig{background:#12352a!important;color:#fff;box-shadow:0 0 0 3px #ffb300;overflow:visible;z-index:1}.tecla.sig span{color:#fff}
+.tecla.abajo{transform:translateY(2px);filter:brightness(.86)}
+.manos{display:block;width:100%;max-width:330px;height:auto;margin:8px auto 0}
+.palma{fill:#e3ebe7}.dedo{stroke:#0003}.dedo.sig{stroke:#12352a;stroke-width:4;filter:brightness(.82)}
+.marcador{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;font-weight:700}
+.marcador button{width:auto;margin:0;padding:8px 12px}
+canvas{display:block;margin-top:8px;width:100%;border-radius:14px;background:#0a1030}
+@media(max-width:600px){.teclado{padding:3px}.fila{gap:2px}.tecla{height:32px;font-size:11px}.fija{font-size:0}.arriba,.alt{font-size:9px;left:2px}.alt{left:auto;right:1px}.texto{font-size:21px}.jugando .teclado,.vert{display:none}}
+@media(max-height:820px){.jugando .manos{display:none}.tecla{height:34px}}
+@media(prefers-reduced-motion:reduce){.tecla.abajo{transform:none}}
+</style>
+</head>
+<body>
+<main class="panel" id="app"></main>
+<script src="teclados.js"></script>
+<script src="lecciones.js"></script>
+<script src="palabras.js"></script>
+<script src="ejercicios.js"></script>
+<script src="entrada.js"></script>
+<script src="dibujos.js"></script>
+<script src="cielo.js"></script>
+<script src="/supabase.js"></script>
+<script src="/comun/v1/avance.js"></script>
+<script>
+const Cuenta=crearAvance({curso:"teclado",prefijo:"teclado",partes:["leidas"]});
+const app=document.getElementById("app");
+function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
+const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
+const p=(textContent,className)=>el("p",{textContent,className:className||""});
+// Lo elegido en este dispositivo. No va a la cuenta: depende del teclado de cada computadora.
+const O=Object.assign({teclado:"es",simular:false,sonido:true,ver:true,ppm:8},(()=>{try{return JSON.parse(localStorage.getItem("teclado:opciones"))}catch(e){return null}})());
+if(!TECLADOS[O.teclado])O.teclado="es";
+const recordar=o=>{Object.assign(O,o);Sonido.activo=O.sonido;try{localStorage.setItem("teclado:opciones",JSON.stringify(O))}catch(e){}};
+Sonido.activo=O.sonido;
+const RITMO=[[8,"Tranquilo"],[14,"Normal"],[22,"Rápido"],[35,"Experto"]];
+const lecs=()=>LECCIONES[O.teclado],tema=n=>O.teclado+"-"+lecs()[n].id;
+let limpiar=()=>{},pantalla="menu";
+// Cambia de pantalla y apaga lo que estaba andando.
+function ver(nombre,...kids){limpiar();limpiar=()=>{};pantalla=nombre;app.className="panel"+(nombre==="juego"?" jugando":"");app.replaceChildren(...kids);scrollTo(0,0)}
+const volver=()=>btn("← Todas las lecciones",menu,"sec");
+
+function ajustes(){
+ const s=el("details",{},el("summary",{textContent:"🛠️ ¿Tu teclado escribe otros signos?"}));
+ const caja=el("input",{type:"checkbox",checked:O.simular,onchange(){recordar({simular:caja.checked})}});
+ s.append(el("label",{},caja," Simular este teclado"),
+  p("El curso mira el lugar de cada tecla y escribe lo que saldría en el teclado que elegiste. Sirve si tu computadora está puesta en otro idioma. Fuera del curso, nada cambia.","tip"),
+  p("Para tenerlo de verdad en Windows 10 u 11, pide ayuda a un adulto:"),
+  el("ol",{},...["Abre Configuración, después Hora e idioma, y después Idioma y región.","En tu idioma, toca los tres puntos y elige Opciones de idioma.",`En Teclados, toca Agregar un teclado y elige ${O.teclado==="es"?"Latinoamericano":"Estados Unidos-Internacional"}. Si no está en la lista, agrega primero el idioma ${O.teclado==="es"?"español de Latinoamérica":"inglés de Estados Unidos"}.`,"Para pasar de un teclado a otro, mantén apretada la tecla Windows y toca la barra espaciadora."].map(t=>el("li",{textContent:t}))),
+  el("p",{},el("a",{href:"https://support.microsoft.com/es-es/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows",target:"_blank",rel:"noopener",textContent:"Ayuda oficial de Microsoft"})));
+ return s;
+}
+const quien=p("","tip");
+function menu(){
+ const elegir=(id,t)=>{const b=btn(t,()=>{recordar({teclado:id});menu()});b.setAttribute("aria-pressed",O.teclado===id);return b};
+ quien.textContent=Cuenta.texto();
+ const rec=Cuenta.record(O.teclado+"-juego");
+ ver("menu",el("a",{href:"/",textContent:"← Mis cursos"}),el("h1",{textContent:"⌨️ Curso de Teclado"}),quien,
+  p("Aprende a escribir con los diez dedos y sin mirar las teclas. Necesitas un teclado de verdad: en el celular puedes jugar, pero no aprender qué dedo usar."),
+  el("div",{className:"dos",role:"group",ariaLabel:"Teclado que quieres aprender"},elegir("es","Español latinoamericano"),elegir("en","Inglés US International")),
+  el("button",{type:"button",className:"juego",onclick:()=>prepararJuego()},"☄️ Jugar a Cielo de palabras",el("span",{textContent:"Escribe las palabras antes de que caigan y llena el cielo de estrellas."+(rec!=null?` Tu mejor cielo: ${rec} estrellas.`:"")})),
+  el("h2",{textContent:"Lecciones"}),
+  p("Empieza por la primera. Pasa a la siguiente cuando llegues a 90 de precisión.","tip"),
+  ...lecs().map((l,n)=>{const r=Cuenta.record(tema(n));return el("button",{type:"button",className:"tema",onclick:()=>leccion(n)},el("b",{textContent:`${r>=90?"✅ ":""}${n+1}. ${l.titulo}`}),el("span",{textContent:r!=null?`Tu mejor precisión: ${r} de 100`:Cuenta.leida(tema(n))?"Empezada":"Nueva"}))}),
+  el("details",{},el("summary",{textContent:"🪑 Cómo sentarse"}),dibujoPostura(),el("ul",{},...POSTURA.map(t=>el("li",{textContent:t})))),
+  ajustes());
+}
+function leccion(n){
+ const l=lecs()[n],tec=crearTeclado(O.teclado),nuevas=[...l.teclas];
+ if(l.id==="mayusculas")tec.marcar({code:"ShiftLeft"});
+ const muestra=nuevas.length>12?[]:nuevas.map(c=>{const d=pasos(O.teclado,c).at(-1),b=el("b",{textContent:/[a-zñ]/.test(c)?c.toUpperCase():c,title:explicar(O.teclado,c)});b.style.background=COLOR[DEDO[d.code]];return b});
+ ver("leccion",volver(),el("div",{className:"card"},el("h2",{textContent:`${n+1}. ${l.titulo}`}),
+   ...(n===0?[dibujoPostura(),el("ul",{},...POSTURA.map(t=>el("li",{textContent:t})))]:[]),
+   ...l.texto.map(t=>p(t)),el("div",{className:"nuevas"},...muestra),
+   ...(nuevas.length<=12&&n>1?[el("details",{},el("summary",{textContent:"¿Qué dedo va en cada una?"}),el("ul",{},...nuevas.map(c=>el("li",{textContent:`${/[a-zñ]/.test(c)?c.toUpperCase():c}  →  ${explicar(O.teclado,c)}`}))))]:[]),
+   p("💡 "+l.truco)),
+  tec,p("Cada color es un dedo. En rojo, las teclas muertas.","tip"),
+  btn("Practicar",()=>practicar(n)),btn("☄️ Jugar con lo aprendido hasta aquí",()=>prepararJuego(n),"sec"));
+}
+// Tarjeta cuando la computadora está puesta en otro teclado.
+let avisoVisto={};
+function tarjetaTeclado(salio,debia,seguir){
+ const quitar=()=>{c.remove();avisoVisto[O.teclado]=true;seguir()};
+ const c=el("div",{className:"card aviso"},el("b",{textContent:"Tu computadora parece estar puesta en otro teclado"}),
+  p(`Esa tecla escribió ${salio} y en ${TECLADOS[O.teclado].nombre} escribe ${debia}. Puedo simular el teclado que elegiste.`),
+  el("div",{className:"fila-b"},btn("Simular el teclado",()=>{recordar({simular:true});quitar()}),btn("Seguir así",quitar,"sec")));
+ return c;
+}
+const nuevoCampo=()=>{const c=el("input",{type:"text",className:"campo",autocomplete:"off",spellcheck:false});c.setAttribute("autocapitalize","none");c.setAttribute("autocorrect","off");c.setAttribute("aria-label","Escribe aquí");return c};
+// Muestra qué tecla sigue, en el teclado, en las manos y con palabras.
+function guia(tec,manos,ayuda){
+ return(c,sigue,acento)=>{
+  if(!c){tec.marcar(null);manos.marcar(null);ayuda.textContent="";return}
+  const l=pasos(O.teclado,c,sigue),i=acento&&l.length>1?1:0,d=l[i];
+  tec.marcar(d);manos.marcar(d);
+  const nombre=c===" "?"Espacio":c;
+  ayuda.textContent=i?`Muy bien, ahora ${rotulo(O.teclado,d.code)} (${DEDOS[DEDO[d.code]]}).`:c===" "?"Espacio, con el pulgar.":l.length===1&&!d.shift&&!d.altgr?`${rotulo(O.teclado,d.code)}, con el ${DEDOS[DEDO[d.code]]}.`:`${nombre}  →  ${explicar(O.teclado,c,sigue)}`;
+ };
+}
+const masFalladas=f=>Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([c])=>c===" "?"espacio":c);
+
+function practicar(n){
+ const L=lineas(O.teclado,n);let li=0,i=0,buenas=0,malas=0,desde=0,acento="",fallos={},errada=false,activo=false,seg=0,letras=0;
+ const texto=p("","texto"),ayuda=p("","ayuda"),relleno=el("i"),tec=crearTeclado(O.teclado),manos=crearManos(),campo=nuevoCampo(),avisos=el("div");
+ const zona=el("div",{className:"card zona fuera"},texto,el("div",{className:"tapa",textContent:"Toca aquí y empieza a escribir"}),campo),muestra=guia(tec,manos,ayuda);
+ const total=L.reduce((a,l)=>a+l.length,0);
+ function pintar(){
+  const t=L[li];
+  texto.replaceChildren(el("span",{className:"hecho",textContent:t.slice(0,i)}),el("span",{className:"ahora"+(errada?" falla":""),textContent:t[i]===" "?"·":t[i]||""}),t.slice(i+1));
+  relleno.style.width=100*buenas/total+"%";muestra(t[i],t[i+1],acento);
+ }
+ function letra(c){
+  const t=L[li];if(!t||!activo)return;
+  if(!desde)desde=performance.now();
+  if(c===t[i]){i++;buenas++;letras++;errada=false;Sonido.letra(buenas)}
+  else{malas++;fallos[t[i]]=(fallos[t[i]]||0)+1;errada=true;Sonido.mal()}
+  if(i===t.length){li++;i=0;if(li===L.length){seg+=(performance.now()-desde)/1000;fin();return}}
+  pintar();
+ }
+ function fin(){
+  const pr=precision(buenas,malas),v=velocidad(letras,seg),f=masFalladas(fallos);
+  Cuenta.guardar({f:new Date().toISOString(),tema:tema(n),bien:pr,total:100,ppm:v});Sonido.ola();
+  ver("fin",volver(),el("div",{className:"card "+(pr>=90?"ok":"")},el("h2",{textContent:pr>=90?"¡Muy bien!":"¡Terminaste!"}),p(`Precisión: ${pr} de 100`,"nota"),p(`Velocidad: ${v} palabras por minuto.`),
+    ...(f.length?[p("Teclas para repasar: "+f.join("  "))]:[]),p(pr>=90?"Ya puedes pasar a la siguiente.":"Repite más despacio. Primero sin errores, después rápido.")),
+   ...(pr>=90&&n+1<lecs().length?[btn("Siguiente lección",()=>leccion(n+1)),btn("Repetir",()=>practicar(n),"sec")]:[btn("Repetir",()=>practicar(n))]),btn("☄️ Jugar con lo aprendido hasta aquí",()=>prepararJuego(n),"sec"));
+ }
+ const E=crearEntrada(campo,{teclado:O.teclado,get simular(){return O.simular},letra,borrar(){},escape(){campo.blur()},pulsada(c,bloq){tec.apretar(c,true);bloqueo.hidden=!bloq},soltada(c){tec.apretar(c,false)},muerta(a){acento=a;if(L[li])pintar()},
+  aviso(a,b){if(avisoVisto[O.teclado]||O.simular)return;campo.blur();avisos.replaceChildren(tarjetaTeclado(a,b,()=>practicar(n)))}});
+ const bloqueo=p("🔠 Bloq Mayús está encendido: todo saldrá en mayúsculas.","tip");bloqueo.hidden=true;
+ campo.onfocus=()=>{activo=true;zona.classList.remove("fuera")};
+ campo.onblur=()=>{activo=false;if(desde){seg+=(performance.now()-desde)/1000;desde=0}zona.classList.add("fuera")};
+ Cuenta.leer(tema(n));
+ ver("practica",btn("← Volver a la lección",()=>leccion(n),"sec"),avisos,zona,el("div",{className:"barra"},relleno),bloqueo,ayuda,tec,manos);
+ pintar();E.enfocar();
+}
+
+function prepararJuego(n){
+ if(n==null){n=0;lecs().forEach((_,i)=>{if(Cuenta.record(tema(i))!=null)n=i});if(!n)n=1}
+ const sel=(t,lista,valor)=>{const s=el("select",{});lista.forEach(([v,x])=>s.add(new Option(x,v)));s.value=valor;return[el("label",{},t,s),s]};
+ const [l1,hasta]=sel("Teclas",lecs().map((l,i)=>[i,`Hasta la lección ${i+1}: ${l.titulo}`]),n),[l2,ritmo]=sel("Velocidad",RITMO.map(([v,t])=>[v,`${t}: unas ${v} palabras por minuto`]),O.ppm);
+ if(!ritmo.value)ritmo.value=8;
+ ver("preparar",volver(),el("div",{className:"card"},el("h2",{textContent:"☄️ Cielo de palabras"}),
+  p("Es de noche en el altiplano y caen meteoros con palabras. Escribe una palabra entera y se convierte en estrella."),
+  el("ul",{},...["La primera letra apunta el telescopio. Desde ahí, termina esa palabra.","Si te equivocaste de palabra, toca Borrar para soltarla.","Tienes tres casas. Cada meteoro que cae apaga la luz de una.","Son cuatro noches, y al final de cada una cae un meteoro especial.","Escape pone pausa."].map(t=>el("li",{textContent:t}))),
+  l1,l2,btn("Jugar",()=>{recordar({ppm:+ritmo.value});jugar(+hasta.value)})),ajustes());
+}
+function jugar(n){
+ const lienzo=el("canvas",{}),campo=nuevoCampo(),tapa=el("div",{className:"tapa"}),zona=el("div",{className:"zona fuera"},lienzo,tapa,campo),avisos=el("div");
+ lienzo.setAttribute("role","img");lienzo.setAttribute("aria-label","Cielo nocturno con meteoros que llevan palabras");
+ const tec=crearTeclado(O.teclado),manos=crearManos(),ayuda=p("","ayuda"),muestra=guia(tec,manos,ayuda),est=el("span"),noche=el("span"),racha=el("span");
+ const cielo=crearCielo(lienzo,{quieto:matchMedia("(prefers-reduced-motion:reduce)").matches});
+ let activo=false,acento="",vivo=true,antes=0,P=null,pista="";
+ const letrero=()=>cielo.letrero(P.estado==="pausa-ola"?(P.ola===OLAS.length-1?"Última noche":"Noche "+(P.ola+1)):"");
+ const bS=btn("",()=>{recordar({sonido:!O.sonido});rot();E.enfocar()},"sec"),bT=btn("",()=>{recordar({ver:!O.ver});rot();medir();E.enfocar()},"sec vert");
+ const rot=()=>{bS.textContent=O.sonido?"🔊 Sonido":"🔇 Sin sonido";bT.textContent=O.ver?"Ocultar teclado":"Mostrar teclado";tec.hidden=!O.ver;tec.style.display=manos.style.display=O.ver?"":"none"};
+ const medir=()=>{const queda=(visualViewport?visualViewport.height:innerHeight)-zona.getBoundingClientRect().top-scrollY-(O.ver&&innerWidth>600?tec.offsetHeight+manos.getBoundingClientRect().height+75:90);cielo.medir(Math.max(260,Math.min(620,queda)))};
+ const Ev={letra(m){cielo.rayo(m);Sonido.letra(P.racha)},mal(){Sonido.mal();pista="Esa no era. "},estrella(m){cielo.gano(m);Sonido.estrella()},caida(m){cielo.cayo(m);Sonido.caida()},ola(){Sonido.ola()},fin(){fin()}};
+ function panel(){
+  est.textContent=`⭐ ${P.estrellas} de ${P.total}`;noche.textContent=`Noche ${P.ola+1} de ${OLAS.length} · 🏠 ${P.vidas}`;racha.textContent=P.racha>=10?`🔥 ${P.racha} teclas sin error`:"";
+  const f=P.foco;
+  if(f)muestra(f.texto[f.i],f.texto[f.i+1],acento);else{muestra(null);ayuda.textContent="Escribe la primera letra de una palabra."}
+  if(pista)ayuda.textContent=pista+ayuda.textContent;
+ }
+ function cuadro(t){
+  if(!vivo)return;
+  const dt=Math.min(.05,(t-antes)/1000||0);antes=t;
+  if(activo){const v=P.estado+P.vidas+P.ola+(P.foco?1:0);P.avanzar(dt);if(!vivo)return;letrero();if(v!==P.estado+P.vidas+P.ola+(P.foco?1:0))panel()}
+  cielo.dibujar(activo?dt:0);requestAnimationFrame(cuadro);
+ }
+ function fin(){
+  // Un momento para ver la última estrella.
+  if(P.vidas>0){cielo.letrero("¡Cielo completo!");Sonido.ola()}else cielo.letrero("Se apagaron las luces");
+  panel();activo=false;muestra(null);
+  const pr=precision(P.buenas,P.malas),f=masFalladas(P.fallos);
+  Cuenta.guardar({f:new Date().toISOString(),tema:O.teclado+"-juego",bien:P.estrellas,total:P.total,hasta:lecs()[n].id,ppm:O.ppm});
+  let ultimo=0,k=0;const seguir=t=>{if(!vivo)return;cielo.dibujar(Math.min(.05,(t-ultimo)/1000||0));ultimo=t;if(k++<90)requestAnimationFrame(seguir)};requestAnimationFrame(seguir);
+  zona.classList.add("acabo");
+  setTimeout(()=>{
+   if(!vivo)return;
+   const i=RITMO.findIndex(r=>r[0]===O.ppm),gano=P.vidas>0;
+   const consejo=gano&&pr>=90?(i<3?`Prueba la velocidad ${RITMO[i+1][1]}.`:"Ya juegas en la velocidad más alta."):gano?"Ahora intenta con menos errores.":i>0?`Prueba la velocidad ${RITMO[i-1][1]}.`:"Repasa la lección y vuelve a intentarlo.";
+   ver("fin",volver(),el("div",{className:"card "+(gano?"ok":"")},el("h2",{textContent:gano?"¡Llenaste el cielo!":"Se apagaron las tres casas"}),p(`⭐ ${P.estrellas} de ${P.total} estrellas`,"nota"),p(`Precisión: ${pr} de 100. Tu racha más larga: ${P.mejorRacha} teclas sin error.`),...(f.length?[p("Teclas para repasar: "+f.join("  "))]:[]),p("💡 "+consejo)),
+    btn("Jugar otra vez",()=>jugar(n)),btn("Cambiar teclas o velocidad",()=>prepararJuego(n),"sec"),btn("Practicar la lección",()=>leccion(n),"sec"));
+  },2200);
+ }
+ const E=crearEntrada(campo,{teclado:O.teclado,get simular(){return O.simular},escape(){campo.blur()},
+  letra(c){if(!activo)return;pista="";P.letra(c);if(vivo&&P.estado!=="fin")panel()},
+  borrar(){if(activo){P.soltarFoco();pista="";panel()}},pulsada(c,bloq){tec.apretar(c,true);bloqueo.hidden=!bloq},soltada(c){tec.apretar(c,false)},muerta(a){acento=a;if(P&&P.estado!=="fin")panel()},
+  aviso(a,b){if(avisoVisto[O.teclado]||O.simular)return;campo.blur();avisos.replaceChildren(tarjetaTeclado(a,b,()=>E.enfocar()))}});
+ const bloqueo=p("🔠 Bloq Mayús está encendido.","tip");bloqueo.hidden=true;
+ campo.onfocus=()=>{if(P&&P.estado==="fin")return;activo=true;zona.classList.remove("fuera")};
+ campo.onblur=()=>{if(P&&P.estado==="fin")return;activo=false;tapa.textContent="Pausa. Toca aquí para seguir.";zona.classList.add("fuera")};
+ tapa.textContent="Toca aquí para empezar";
+ ver("juego",el("div",{className:"marcador"},est,noche,el("div",{className:"fila-b"},bS,bT,btn("Salir",()=>prepararJuego(n),"sec"))),avisos,zona,bloqueo,racha,ayuda,tec,manos);
+ rot();medir();
+ P=crearPartida({id:O.teclado,n,ppm:O.ppm,carriles:cielo.carriles(),avisar:(q,m)=>Ev[q](m)});cielo.poner(P);
+ const cambio=()=>medir(),oculto=()=>{if(document.hidden)campo.blur()};
+ addEventListener("resize",cambio);if(window.visualViewport)visualViewport.addEventListener("resize",cambio);document.addEventListener("visibilitychange",oculto);
+ limpiar=()=>{vivo=false;removeEventListener("resize",cambio);if(window.visualViewport)visualViewport.removeEventListener("resize",cambio);document.removeEventListener("visibilitychange",oculto)};
+ panel();E.enfocar();requestAnimationFrame(cuadro);
+}
+// Al llegar datos de la cuenta solo se refresca el menú: no se interrumpe una práctica.
+Cuenta.iniciar(()=>{if(pantalla==="menu")menu()});
+if(pantalla==="menu"&&!app.childElementCount)menu();
+</script>
+</body>
+</html>
