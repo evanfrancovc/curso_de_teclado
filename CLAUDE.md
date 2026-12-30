@@ -14,6 +14,7 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 - El avance vive en `public.progress` con `course = "teclado"`, y en `localStorage` con el prefijo `teclado:`. En una práctica se guarda la precisión sobre 100; en el juego, las estrellas. `teclado:opciones` es de cada dispositivo y no va a la cuenta.
 - Un solo camino, abierto a todos: no lo bloquees por curso.
 - El juego se inspira en ZType: no copies su nombre, dibujos, sonidos ni código.
+- `manual.html` es el manual para quien usa el curso (alumnos y papás); su estilo está en `comun/v1/manual.css` de la página principal. Si cambias un botón, una pantalla o una regla del curso, corrige también el manual. Cabe en dos hojas.
 
 ## Lo mínimo, si no puedes abrir las reglas completas
 

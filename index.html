@@ -59,6 +59,7 @@ canvas{display:block;margin-top:8px;width:100%;border-radius:14px;background:#0a
 @media(max-width:600px){.teclado{padding:3px}.fila{gap:2px}.tecla{height:32px;font-size:11px}.fija{font-size:0}.arriba,.alt{font-size:9px;left:2px}.alt{left:auto;right:1px}.texto{font-size:21px}.jugando .teclado,.vert{display:none}}
 @media(max-height:820px){.jugando .manos{display:none}.tecla{height:34px}}
 @media(prefers-reduced-motion:reduce){.tecla.abajo{transform:none}}
+.barra-curso{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.barra-curso a{display:inline-block;padding:12px 0}
 </style>
 </head>
 <body>
@@ -105,7 +106,7 @@ function menu(){
  const elegir=(id,t)=>{const b=btn(t,()=>{recordar({teclado:id});menu()});b.setAttribute("aria-pressed",O.teclado===id);return b};
  quien.textContent=Cuenta.texto();
  const rec=Cuenta.record(O.teclado+"-juego");
- ver("menu",el("a",{href:"/",textContent:"← Mis cursos"}),el("h1",{textContent:"⌨️ Curso de Teclado"}),quien,
+ ver("menu",el("div",{className:"barra-curso"},el("a",{href:"/",textContent:"← Mis cursos"}),el("a",{href:"manual.html",textContent:"📘 Manual"})),el("h1",{textContent:"⌨️ Curso de Teclado"}),quien,
   p("Aprende a escribir con los diez dedos y sin mirar las teclas. Necesitas un teclado de verdad: en el celular puedes jugar, pero no aprender qué dedo usar."),
   el("div",{className:"dos",role:"group",ariaLabel:"Teclado que quieres aprender"},elegir("es","Español latinoamericano"),elegir("en","Inglés US International")),
   el("button",{type:"button",className:"juego",onclick:()=>prepararJuego()},"☄️ Jugar a Cielo de palabras",el("span",{textContent:"Escribe las palabras antes de que caigan y llena el cielo de estrellas."+(rec!=null?` Tu mejor cielo: ${rec} estrellas.`:"")})),
